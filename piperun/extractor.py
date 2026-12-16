@@ -37,7 +37,7 @@ T = TypeVar('T')
 
 
 class PipeRunExtractor:
-    VERSION = '3.0.0'
+    VERSION = '3.0.1'
 
     def __init__(self,
                  token: str,
@@ -106,7 +106,7 @@ class PipeRunExtractor:
             code = 0
             try:
                 self.logger.debug(f'Requesting {endpoint} with params {params}')
-                response = requests.get(endpoint, params=params, headers=self.headers, timeout=60, verify=False)
+                response = requests.get(endpoint, params=params, headers=self.headers, timeout=60, verify=True)
                 code = response.status_code
 
                 if 'Retry-After' in response.headers:
