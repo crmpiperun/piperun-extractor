@@ -33,9 +33,9 @@ def validate_token(ctx: click.core.Context, param: click.core.Option, value: str
 
 
 def validate_after(ctx: click.core.Context, param: click.core.Option, value: datetime):
-    """Validates that the input is greater than 2020-01-01."""
+    """Validates that the input is greater than 2000-01-01."""
     if value < datetime(2000, 1, 1):
-        raise click.BadParameter(f'{param.name} must be after 2020-01-01.')
+        raise click.BadParameter(f'{param.name} must be after 2000-01-01.')
 
     return value
 
